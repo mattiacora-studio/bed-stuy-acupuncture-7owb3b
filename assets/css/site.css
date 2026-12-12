@@ -22,7 +22,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
-h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:500;margin:0;font-optical-sizing:auto;letter-spacing:-.01em}
+h1,h2,h3{text-wrap:balance;font-family:var(--serif);color:var(--ink);font-weight:500;margin:0;font-optical-sizing:auto;letter-spacing:-.01em}
 h1{font-size:var(--d-56);line-height:1.08}
 h2{font-size:var(--d-44);line-height:1.12}
 h3{font-size:var(--d-26);line-height:1.25}
@@ -53,8 +53,8 @@ p{margin:0}
 .strong-link{display:inline-flex;align-items:center;min-height:44px;font:700 var(--t-20)/1.3 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}
 .strong-link:hover{text-decoration-color:var(--ink)}
 .nav a.quiet.nav-book{border-bottom:0;font-weight:600;margin-left:var(--s-8)}
-.nav .btn.hb{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.anchor-gone .nav .btn.hb{background:var(--ink);color:var(--white);box-shadow:none}
+.nav .btn.hb{background:transparent;color:var(--ink);padding:0}
+.anchor-gone .nav .btn.hb{background:var(--ink);color:var(--white);box-shadow:none;padding:0 var(--s-16)}
 .nav-extra{display:none}
 .btn.small{min-height:44px;font-size:var(--t-16);padding:0 var(--s-16)}
 .on-dark .btn,.btn.light{background:var(--paper);color:var(--ink)}
@@ -64,16 +64,21 @@ p{margin:0}
 
 /* Hero: one sentence, one button, real faces as the proof */
 .hero{padding:var(--s-64) 0 var(--s-96)}
-.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--s-64);align-items:center}
-.hero h1{max-width:19ch}
-.hero .lead{font-size:var(--t-20);line-height:1.55;color:var(--ink-2);margin-top:var(--s-24);max-width:var(--measure)}
+.hero h1{max-width:24ch}
+.hero-row{display:grid;grid-template-columns:6fr 6fr;gap:var(--s-64);align-items:end;margin-top:var(--s-24)}
+.hero .lead{font-size:var(--t-20);line-height:1.55;color:var(--ink-2);max-width:var(--measure)}
+.hero .actions{margin-top:0;justify-content:flex-end}
+.hero-proof{margin-top:var(--s-48)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-16) var(--s-24);margin-top:var(--s-32)}
-.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-12);text-decoration:none}
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s-12)}
+.faces a{display:block;text-decoration:none;color:var(--ink-2)}
+.faces span{display:block;margin-top:var(--s-8);font:500 var(--t-14)/1.3 var(--sans);color:var(--muted)}
+.faces a:hover span{color:var(--ink)}
 .faces img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);transition:transform .6s var(--ease)}
-.faces:hover img{transform:scale(1.03)}
+.faces a:hover img{transform:scale(1.03)}
 .proof{display:flex;align-items:center;gap:var(--s-8);margin-top:var(--s-16);font:500 var(--t-16)/1.4 var(--sans);color:var(--ink-2)}
 .proof svg{width:18px;height:18px;fill:var(--sun);flex:0 0 auto}
-.proof a{color:var(--ink-2)}
+.proof a{color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px}
 
 /* Teal payment band with the rising sun */
 .band.teal{background:var(--teal);color:var(--on-teal);position:relative;overflow:hidden}
@@ -155,14 +160,15 @@ a.person{text-decoration:none}
 
 /* Review pairs */
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-48);margin-top:var(--s-48)}
-.pair{margin:0;padding-left:var(--s-24);border-left:3px solid var(--sun)}
+.pair{margin:0;display:grid;grid-template-columns:96px 1fr;gap:var(--s-24);align-items:start}
+.pair img{width:96px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 .pair blockquote{margin:0;font:400 var(--t-20)/1.5 var(--serif);color:var(--ink)}
 .pair figcaption{margin-top:var(--s-12);font-size:var(--t-14);color:var(--muted);font-weight:500}
 
 /* Team */
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-32);margin-top:var(--s-48)}
 .team.all{grid-template-columns:repeat(4,1fr);gap:var(--s-48) var(--s-24)}
-.person{overflow:hidden}
+.person{overflow:hidden;display:flex;flex-direction:column}
 .person img{transition:transform .6s var(--ease)}
 .person:hover img{transform:scale(1.03)}
 .person p.bio{font-size:var(--t-16);margin-top:var(--s-8)}
@@ -180,7 +186,7 @@ a.person{text-decoration:none}
 .page-head{padding:var(--s-64) 0 var(--s-48)}
 .page-head h1{max-width:18ch}
 .page-head .lead{font-size:var(--t-20);margin-top:var(--s-16);max-width:var(--measure)}
-.jump{display:flex;gap:var(--s-24);margin-top:var(--s-32);overflow-x:auto;scrollbar-width:none}
+.jump{display:flex;flex-wrap:wrap;gap:0 var(--s-24);margin-top:var(--s-32)}
 .jump a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:600 var(--t-17)/1 var(--sans)}
 .head-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--s-64);align-items:center}
 .head-grid .lead{margin-top:var(--s-16)}
@@ -189,6 +195,8 @@ a.person{text-decoration:none}
 .head-aside .prices li:first-child{border-top:0}
 .head-aside .prices li:last-child{border-bottom:0}
 .plans-card p{font:600 var(--t-14)/1.3 var(--sans);color:var(--muted)}
+.plans-card .quiet{margin-top:var(--s-8)}
+.plans-card b a{color:var(--ink)}
 .plans-card b{display:block;margin-top:var(--s-8);font:500 var(--d-26)/1.3 var(--serif);color:var(--ink)}
 .split{display:grid;grid-template-columns:5fr 6fr;gap:var(--s-64);align-items:end}
 .split .lead{margin-top:0}
@@ -239,16 +247,18 @@ a.person{text-decoration:none}
 .intro-veil .i-sun{width:120px;opacity:0;transform:translateY(14px) rotate(-20deg);animation:sunup .9s var(--ease) .15s forwards}
 .intro-veil .i-word{width:300px;clip-path:inset(0 100% 0 0);animation:wipe .6s var(--ease) .95s forwards}
 .intro-veil.out{transform:translateY(-100%)}
+.intro-veil{animation:veilout .9s var(--ease) 2.25s forwards}
+@keyframes veilout{to{transform:translateY(-100%);visibility:hidden}}
 @keyframes sunup{to{opacity:1;transform:none}}
 @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
-.no-intro .intro-veil{display:none}
+.no-intro .intro-veil,.no-js .intro-veil{display:none}
 
 /* Responsive */
 @media (max-width:1024px){
-  .hero-grid,.chooser,.help,.visit-grid,.cat-grid,.two,.foot .cols,.head-grid,.split,.pairs{grid-template-columns:1fr;gap:var(--s-32)}
+  .hero-row,.chooser,.help,.visit-grid,.cat-grid,.two,.foot .cols,.head-grid,.split,.pairs{grid-template-columns:1fr;gap:var(--s-32)}
   .chooser-side{position:static}
-  .sun-rise{display:none}
-  .band.teal{padding-top:var(--s-96)}
+  .sun-rise{width:84px;left:auto;right:12px;bottom:auto;top:20px}
+  .band.teal h2{padding-right:76px}
   .team{grid-template-columns:repeat(2,1fr)}
   .team.all{grid-template-columns:repeat(3,1fr)}
 }
@@ -270,8 +280,10 @@ a.person{text-decoration:none}
   .site-head .wrap{min-height:64px}
   .brand img{height:38px}
   .hero{padding:var(--s-24) 0 var(--s-64)}
-  .hero-grid{gap:var(--s-24)}
-  .faces{grid-template-columns:repeat(6,1fr);gap:var(--s-4)}
+  .hero-row{gap:var(--s-16);margin-top:var(--s-16)}
+  .hero .actions{justify-content:flex-start}
+  .hero-proof{margin-top:var(--s-24)}
+  .faces{gap:var(--s-4)}
   .proof{margin-top:var(--s-8)}
   .hero .lead{font-size:var(--t-17)}
   .actions{margin-top:var(--s-16);gap:var(--s-8)}
@@ -288,16 +300,25 @@ a.person{text-decoration:none}
   .team{grid-template-columns:1fr 1fr;gap:var(--s-24) var(--s-16)}
   .team.all{grid-template-columns:1fr 1fr;gap:var(--s-32) var(--s-16)}
   .person h3{font-size:var(--t-17)}
-  .pair{padding-left:var(--s-16)}
+  .pair{grid-template-columns:64px 1fr;gap:var(--s-16)}
+  .pair img{width:64px}
   .pair blockquote{font-size:var(--t-17)}
   .page-head{padding:var(--s-24) 0 var(--s-24)}
   .page-head .btn{width:100%}
   .head-aside{display:none}
   .head-aside.plans-card{display:block;padding:var(--s-16) var(--s-24)}
+  .head-aside.offers{display:none}
   .plans-card b{font-size:var(--t-20)}
   .split{gap:var(--s-16)}
   .cat{padding:var(--s-48) 0}
   .foot{padding:var(--s-64) 0 120px}
+  .contact-line .sep{display:none}
+  .faces span{font-size:var(--t-14);margin-top:var(--s-4);text-align:center}
+  .chooser-side{display:contents}
+  .chooser .tabs{order:1}
+  .chooser .panel{order:2}
+  .chooser .quote-note{order:3}
+  .contact-line a{display:block}
   .foot.slim{padding:var(--s-32) 0 120px}
   .pack th,.pack td{padding:var(--s-8) var(--s-4);font-size:var(--t-14)}
   .pack td:first-child{font-size:var(--t-16)}
@@ -316,3 +337,38 @@ a.person{text-decoration:none}
   .intro-veil{transition:opacity .4s linear!important}
   .intro-veil.out{transform:none;opacity:0}
 }
+
+/* Team cards: links share one baseline per row */
+.person p.bio{min-height:4.8em}
+.person .more-bio{margin-top:var(--s-4)}
+.person a.book-with{margin-top:auto;padding-top:var(--s-8)}
+@media (max-width:640px){.person p.bio{min-height:0}}
+
+/* Tap targets for contact links */
+.facts dd a,.contact-line a,.foot-sub a{display:inline-flex;align-items:center;min-height:44px}
+.chooser.self .quote-note{display:none}
+.person .more-bio{margin-top:auto}
+.person .more-bio + a.book-with{margin-top:0}
+
+/* Without JavaScript: both payment panels and the menu stay usable */
+.no-js .panel[hidden]{display:block}
+.no-js .chooser .tabs{display:none}
+.no-js .sun-rise{opacity:.9;transform:none}
+@media (max-width:860px){.no-js .menu-btn{display:none}.no-js .nav{display:flex;flex-wrap:wrap;gap:0 var(--s-16);margin-left:0;width:100%;padding-bottom:var(--s-8)}.no-js .site-head .wrap{flex-wrap:wrap}}
+.bio-full{display:none}
+.row-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-8) var(--s-24);margin-top:var(--s-24)}
+@media (max-width:640px){
+  .team.all{grid-template-columns:1fr;gap:var(--s-24)}
+  .team.all .person{display:grid;grid-template-columns:112px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:var(--s-16)}
+  .team.all .person img{grid-row:1/6;width:112px}
+  .team.all .person h3{margin-top:0}
+  .team.all .person p.bio,.team.all .person .more-bio{display:none}
+  .team.all .person .bio-full{display:block;font-size:var(--t-16);margin-top:var(--s-8)}
+  .team.all .person a.book-with{margin-top:var(--s-4)}
+}
+
+/* Round 6 */
+.menu-open .dock{display:none}
+.prices .d a,.prices .m a,.pair figcaption a{display:inline-flex;align-items:center;min-height:44px}
+.map{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r);margin-top:var(--s-24);background:var(--teal-tint)}
+@media (max-width:640px){.page-head .jump{display:none}}

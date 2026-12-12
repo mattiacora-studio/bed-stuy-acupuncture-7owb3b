@@ -14,6 +14,7 @@
       var done = false;
       var leave = function () {
         if (done) return; done = true;
+        veil.style.animation = 'none';
         veil.classList.add('out');
         setTimeout(function () { veil.remove(); }, reduce ? 450 : 950);
       };
@@ -28,6 +29,7 @@
   if (btn && nav) {
     var setMenu = function (open) {
       nav.classList.toggle('open', open);
+      root.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? 'Close' : 'Menu';
     };
@@ -49,6 +51,7 @@
       var p = d.getElementById(x.getAttribute('aria-controls'));
       if (p) { p.hidden = !on; p.classList.toggle('in', on); }
     });
+    var ch = t.closest('.chooser'); if (ch) ch.classList.toggle('self', t.id === 't-self');
     if (focus) t.focus();
   }
   tabs.forEach(function (t, i) {
@@ -79,13 +82,15 @@
   var sun = d.querySelector('.sun-rise');
   if (sun) {
     if (reduce || !('IntersectionObserver' in window)) sun.classList.add('risen');
-    else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sun.classList.add('risen'); o.disconnect(); } }, { threshold: 0.25 }).observe(sun.parentElement);
+    else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sun.classList.add('risen'); o.disconnect(); } }, { threshold: 0.25 }).observe(sun.closest('.band') || sun.parentElement);
   }
 
   /* Today's hours in bold (New York time) */
   try {
     var day = new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'America/New_York' }).format(new Date());
     [].forEach.call(d.querySelectorAll('.hours tr[data-day="' + day + '"]'), function (r) { r.classList.add('today'); });
+    var row = d.querySelector('.hours tr[data-day="' + day + '"] td + td'), t = d.querySelector('[data-today-hours]');
+    if (row && t) t.textContent = row.textContent;
   } catch (e) {}
 
   /* Keep a CSS copy of the visible height for the keyboard layout */

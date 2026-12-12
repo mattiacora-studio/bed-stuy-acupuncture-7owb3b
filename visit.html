@@ -3,7 +3,7 @@
 <title>Visit and contact | Bed Stuy Acupuncture & Massage</title><meta name="description" content="181 Lexington Avenue, Brooklyn, NY 11216. Open every day from 10 AM. Call (862) 252-1230 or email info@bedstuyacupuncture.net.">
 <link rel="icon" href="assets/img/sun-240.png"><link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css"><script>(function(r){try{if(sessionStorage.getItem("bsa-intro")==="1")r.classList.add("no-intro")}catch(e){}})(document.documentElement)</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="concept">Concept by Mattia — not the live site</div>
@@ -15,16 +15,21 @@
 <main id="main">
 
 <section class="page-head"><div class="wrap">
-<div class="split"><h1>Visit us on Lexington Avenue</h1><div>
+<div class="head-grid"><div>
+<h1>Visit us on Lexington Avenue</h1>
 <p class="lead">We’re the storefront at <a href="https://www.google.com/maps/dir/?api=1&destination=181+Lexington+Ave%2C+Brooklyn%2C+NY+11216" target="_blank" rel="noopener">181 Lexington Avenue, Brooklyn, NY 11216</a>. Open every day from 10 AM.</p>
 <div class="actions"><a class="btn" data-dock-anchor href="https://bedstuyacupuncture.janeapp.com" target="_blank" rel="noopener">Book a visit</a><a class="quiet" href="https://www.google.com/maps/dir/?api=1&destination=181+Lexington+Ave%2C+Brooklyn%2C+NY+11216" target="_blank" rel="noopener">Get directions</a></div>
-</div></div></div></section>
+</div>
+<aside class="head-aside plans-card offers"><b>Open today, <span data-today-hours>from 10 AM</span>.</b><a class="quiet" href="#hours">See all hours</a></aside></div>
+</div></section>
 <section class="cat"><div class="wrap two">
-<div><h2>Hours</h2><div class="mt-24"><table class="hours light-hours"><caption class="sr">Opening hours</caption><tr data-day="Monday"><td>Monday</td><td>10 AM – 8 PM</td></tr><tr data-day="Tuesday"><td>Tuesday</td><td>10 AM – 8 PM</td></tr><tr data-day="Wednesday"><td>Wednesday</td><td>10 AM – 8 PM</td></tr><tr data-day="Thursday"><td>Thursday</td><td>10 AM – 8:30 PM</td></tr><tr data-day="Friday"><td>Friday</td><td>10 AM – 6:30 PM</td></tr><tr data-day="Saturday"><td>Saturday</td><td>10 AM – 5 PM</td></tr><tr data-day="Sunday"><td>Sunday</td><td>10 AM – 6:30 PM</td></tr></table></div></div>
+<div id="hours"><h2>Hours</h2><div class="mt-24"><table class="hours light-hours"><caption class="sr">Opening hours</caption><tr data-day="Monday"><td>Monday</td><td>10 AM – 8 PM</td></tr><tr data-day="Tuesday"><td>Tuesday</td><td>10 AM – 8 PM</td></tr><tr data-day="Wednesday"><td>Wednesday</td><td>10 AM – 8 PM</td></tr><tr data-day="Thursday"><td>Thursday</td><td>10 AM – 8:30 PM</td></tr><tr data-day="Friday"><td>Friday</td><td>10 AM – 6:30 PM</td></tr><tr data-day="Saturday"><td>Saturday</td><td>10 AM – 5 PM</td></tr><tr data-day="Sunday"><td>Sunday</td><td>10 AM – 6:30 PM</td></tr></table></div></div>
 <div><h2>Reach us</h2>
 <dl class="facts"><dt>Phone</dt><dd><a href="tel:+18622521230">(862) 252-1230</a></dd>
 <dt>Email</dt><dd><a href="mailto:info@bedstuyacupuncture.net">info@bedstuyacupuncture.net</a></dd>
-<dt>Instagram</dt><dd><a href="https://www.instagram.com/bedstuy_acupuncture/" target="_blank" rel="noopener">@bedstuy_acupuncture</a></dd></dl></div>
+<dt>Instagram</dt><dd><a href="https://www.instagram.com/bedstuy_acupuncture/" target="_blank" rel="noopener">@bedstuy_acupuncture</a></dd></dl>
+<iframe class="map" title="Map of 181 Lexington Avenue, Brooklyn" loading="lazy" src="https://maps.google.com/maps?q=181+Lexington+Ave,+Brooklyn,+NY+11216&amp;z=16&amp;output=embed"></iframe>
+<a class="quiet" href="https://www.google.com/maps/dir/?api=1&destination=181+Lexington+Ave%2C+Brooklyn%2C+NY+11216" target="_blank" rel="noopener">Get directions in Google Maps</a></div>
 </div></section>
 <section class="cat" id="consult"><div class="wrap two">
 <div><h2>Is acupuncture right for you?</h2><p class="intro">For health questions, ask for a free 15-minute phone consult with licensed acupuncturist Kate Henderson, MS LAc.</p>
@@ -33,11 +38,11 @@
 </div></section>
 <section class="cat" id="message"><div class="wrap two">
 <div><h2>Send us a message</h2><p class="intro">A free call with Kate, a question about scheduling or prices, or anything else. We’ll get back to you.</p></div>
-<form class="form" data-demo novalidate>
-<label>What’s it about?<select name="topic"><option value="call">A free 15-minute call with Kate</option><option value="question" selected>A question about scheduling or prices</option><option value="other">Something else</option></select></label>
-<label>Your name<input name="name" autocomplete="name"></label>
-<label>Email or phone<input name="contact" autocomplete="email" inputmode="email"></label>
-<label>Message<textarea name="message"></textarea></label>
+<form class="form" data-demo method="post" action="#message" onsubmit="return false">
+<label>What’s it about?<select name="topic"><option value="call">A free call with Kate</option><option value="question" selected>Scheduling or prices</option><option value="other">Something else</option></select></label>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Email or phone<input name="contact" autocomplete="email" inputmode="text" required></label>
+<label>Message<textarea name="message" required></textarea></label>
 <button class="btn" type="submit">Send message</button>
 <p class="sent" tabindex="-1" hidden>This is a demonstration: nothing was sent. On the real site your message goes straight to the clinic.</p>
 </form></div></section>
