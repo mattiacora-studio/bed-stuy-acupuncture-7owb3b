@@ -9,7 +9,7 @@
   --teal:#1E5753;--teal-tint:#E2EFEC;--on-teal:#EAF3F1;--on-teal-2:#B9D4CF;--sun:#C0A34D;
   --line:rgba(11,47,85,.14);--line-d:rgba(234,243,241,.22);
   --t-14:.875rem;--t-16:1rem;--t-17:1.0625rem;--t-20:1.25rem;
-  --d-22:1.375rem;--d-26:1.625rem;--d-34:2.125rem;--d-44:2.75rem;--d-56:3.5rem;
+  --d-22:1.375rem;--d-72:4.375rem;--d-26:1.625rem;--d-34:2.125rem;--d-44:2.75rem;--d-56:3.5rem;
   --s-4:4px;--s-8:8px;--s-12:12px;--s-16:16px;--s-24:24px;--s-32:32px;--s-48:48px;--s-64:64px;--s-96:96px;
   --r:6px;--max:1200px;--measure:38rem;
   --serif:"Source Serif 4",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -64,9 +64,9 @@ p{margin:0}
 
 /* Hero: one sentence, one button, real faces as the proof */
 .hero{padding:var(--s-64) 0 var(--s-96)}
-.hero h1{max-width:24ch}
+.hero h1{font-size:var(--d-72);line-height:1.04;max-width:none;letter-spacing:-.015em}
 .hero-row{margin-top:var(--s-24)}
-.hero .lead{font-size:var(--t-20);line-height:1.55;color:var(--ink-2);max-width:var(--measure)}
+.hero .lead{font-size:var(--t-20);line-height:1.55;color:var(--ink-2);max-width:60rem}
 .hero .actions{margin-top:var(--s-32);justify-content:flex-start}
 .hero-proof{margin-top:var(--s-64)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-16) var(--s-24);margin-top:var(--s-32)}
@@ -372,3 +372,47 @@ a.person{text-decoration:none}
 .prices .d a,.prices .m a,.pair figcaption a{display:inline-flex;align-items:center;min-height:44px}
 .map{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r);margin-top:var(--s-24);background:var(--teal-tint)}
 @media (max-width:640px){.page-head .jump{display:none}}
+
+/* Treatments: one reading column, aligned menu rows */
+.menu-head h1{max-width:none}
+.menu-head .lead{max-width:40rem}
+.catbar{position:sticky;top:80px;z-index:30;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.catbar .wrap{display:flex;gap:var(--s-32);overflow-x:auto;scrollbar-width:none}
+.catbar a{display:inline-flex;align-items:center;min-height:52px;white-space:nowrap;text-decoration:none;font:600 var(--t-16)/1 var(--sans);color:var(--ink-2);border-bottom:2px solid transparent}
+.catbar a:hover{color:var(--ink);border-bottom-color:var(--sun)}
+.menu-sec{padding:var(--s-64) 0}
+.menu-sec + .menu-sec{border-top:1px solid var(--line)}
+.menu-col{max-width:52rem}
+.menu-intro{font-size:var(--t-17);color:var(--ink-2);margin-top:var(--s-12);max-width:var(--measure)}
+.menu{list-style:none;margin:var(--s-32) 0 0;padding:0;border-top:2px solid var(--ink)}
+.menu li{display:grid;grid-template-columns:1fr 6.5rem 6rem;gap:var(--s-16);align-items:baseline;padding:var(--s-16) 0;border-bottom:1px solid var(--line)}
+.mi-title{display:block;font:500 var(--t-20)/1.35 var(--serif);color:var(--ink)}
+.mi-desc{display:block;margin-top:var(--s-4);font-size:var(--t-16);line-height:1.5;color:var(--muted);max-width:36rem}
+.mi-desc a{display:inline-flex;align-items:center;min-height:44px}
+.mi-time{font:400 var(--t-16)/1.35 var(--sans);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.mi-price{font:600 var(--t-17)/1.35 var(--sans);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.menu-sub{font-size:var(--d-26);margin-top:var(--s-48)}
+.pack{margin-top:var(--s-32);border-top:2px solid var(--ink)}
+.pack tbody th{text-align:left;font:500 var(--t-17)/1.35 var(--serif);color:var(--ink);padding:var(--s-12) var(--s-8) var(--s-12) 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){
+  .hero h1{font-size:var(--d-56);line-height:1.08}
+  .catbar{top:64px}
+  .catbar .wrap{gap:var(--s-24)}
+  .menu-sec{padding:var(--s-48) 0}
+  .menu li{grid-template-columns:1fr auto;gap:var(--s-4) var(--s-12)}
+  .mi-name{grid-column:1/2;grid-row:1/3}
+  .mi-price{grid-column:2;grid-row:1}
+  .mi-time{grid-column:2;grid-row:2;font-size:var(--t-14)}
+  .mi-title{font-size:var(--t-17)}
+  .mi-desc{font-size:var(--t-14)}
+  .pack tbody th{font-size:var(--t-16)}
+}
+/* Treatments: everything in one centred menu column, header included */
+.menu-head .wrap,.catbar .wrap,.menu-sec .wrap{max-width:calc(58rem + 2 * var(--s-32))}
+.menu-col{max-width:none}
+@media (max-width:640px){
+  .catbar .wrap{gap:var(--s-12);justify-content:space-between}
+  .catbar a{font-size:var(--t-14)}
+  .menu li{grid-template-rows:auto 1fr}
+  .mi-time{align-self:start}
+}
