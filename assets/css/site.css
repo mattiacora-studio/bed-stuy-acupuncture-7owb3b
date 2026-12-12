@@ -65,10 +65,10 @@ p{margin:0}
 /* Hero: one sentence, one button, real faces as the proof */
 .hero{padding:var(--s-64) 0 var(--s-96)}
 .hero h1{max-width:24ch}
-.hero-row{display:grid;grid-template-columns:6fr 6fr;gap:var(--s-64);align-items:end;margin-top:var(--s-24)}
+.hero-row{margin-top:var(--s-24)}
 .hero .lead{font-size:var(--t-20);line-height:1.55;color:var(--ink-2);max-width:var(--measure)}
-.hero .actions{margin-top:0;justify-content:flex-end}
-.hero-proof{margin-top:var(--s-48)}
+.hero .actions{margin-top:var(--s-32);justify-content:flex-start}
+.hero-proof{margin-top:var(--s-64)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-16) var(--s-24);margin-top:var(--s-32)}
 .faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s-12)}
 .faces a{display:block;text-decoration:none;color:var(--ink-2)}
@@ -280,8 +280,8 @@ a.person{text-decoration:none}
   .site-head .wrap{min-height:64px}
   .brand img{height:38px}
   .hero{padding:var(--s-24) 0 var(--s-64)}
-  .hero-row{gap:var(--s-16);margin-top:var(--s-16)}
-  .hero .actions{justify-content:flex-start}
+  .hero-row{margin-top:var(--s-16)}
+  .hero .actions{margin-top:var(--s-24)}
   .hero-proof{margin-top:var(--s-24)}
   .faces{gap:var(--s-4)}
   .proof{margin-top:var(--s-8)}
